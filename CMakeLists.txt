@@ -52,6 +52,7 @@ juce_add_plugin(${PROJECT_NAME}
         PLUGIN_CODE MThr
         FORMATS VST3 AU Standalone
         PRODUCT_NAME "MODE THROW"
+        NEEDS_WEBVIEW2 TRUE
 )
 
 # How we want our SourceFiles to appear in our IDE
@@ -64,6 +65,7 @@ target_sources(${PROJECT_NAME} PRIVATE ${SourceFiles})
 target_compile_definitions(${PROJECT_NAME}
     PUBLIC
         JUCE_WEB_BROWSER=1
+        JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
         JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
 )

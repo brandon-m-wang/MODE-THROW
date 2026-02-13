@@ -10,9 +10,9 @@ static auto stringToVector (const juce::String& s)
 }
 
 //==============================================================================
-static const char* getHtml()
+static juce::String getHtml()
 {
-    return R"rawhtml(
+    return juce::String (R"rawhtml(
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -604,6 +604,7 @@ static const char* getHtml()
   </footer>
 </div>
 
+)rawhtml") + R"rawjs(
 <script>
 // ==================== NATIVE BRIDGE ====================
 var __promiseId = 0, __promises = {}, ready = false, dragging = {};
@@ -1031,7 +1032,7 @@ init();
 
 </body>
 </html>
-)rawhtml";
+)rawjs";
 }
 
 //==============================================================================
