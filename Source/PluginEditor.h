@@ -33,6 +33,7 @@ private:
 
     SinglePageBrowser webComponent {
         juce::WebBrowserComponent::Options{}
+            .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
             .withNativeIntegrationEnabled()
             .withNativeFunction ("paramDragStart", [this] (const juce::Array<juce::var>& args,
                                                             juce::WebBrowserComponent::NativeFunctionCompletion complete)
